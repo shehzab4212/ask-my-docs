@@ -1,0 +1,64 @@
+# Runs the app with MySQL and a queue worker:
+#   echo "APP_KEY=base64:$(openssl rand -base64 32)" > .env
+#   echo "ANTHROPIC_API_KEY=sk-ant-..." >> .env   # optional
+#   docker compose up --build
+# Then open http://localhost:8080
+
+x-app: &app
+  build: .
+  environment:
+    APP_KEY: ${APP_KEY:?Set APP_KEY in .env, see the comment at the top of compose.yaml}
+    APP_URL: http://localhost:8080
+    ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    DB_CONNECTION: mysql
+    DB_HOST: mysql
+    DB_PORT: 3306
+    DB_DATABASE: askdocs
+    DB_USERNAME: askdocs
+    DB_PASSWORD: askdocs
+    QUEUE_CONNECTION: database
+    CACHE_STORE: database
+    SESSION_DRIVER: database
+  volumes:
+    - uploads:/app/storage/app
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: askdocs
+      MYSQL_USER: askdocs
+      MYSQL_PASSWORD: askdocs
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uaskdocs", "-paskdocs"]
+      interval: 5s
+      retries: 20
+
+  migrate:
+    <<: *app
+    command: ["php", "artisan", "migrate", "--force"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  app:
+    <<: *app
+    ports:
+      - "8080:8080"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *app
+    command: ["php", "artisan", "queue:work", "--tries=3", "--sleep=1"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  mysql:
+  uploads:
