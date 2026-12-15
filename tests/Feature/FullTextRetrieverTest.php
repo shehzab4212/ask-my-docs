@@ -4,10 +4,10 @@ namespace Tests\Feature;
 
 use App\Models\Document;
 use App\Services\Retrieval\FullTextRetriever;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
+use Tests\Concerns\CommitsForFullTextSearch;
 use Tests\TestCase;
 
 /**
@@ -16,7 +16,7 @@ use Tests\TestCase;
 #[Group('mysql')]
 class FullTextRetrieverTest extends TestCase
 {
-    use RefreshDatabase;
+    use CommitsForFullTextSearch;
 
     protected function setUp(): void
     {

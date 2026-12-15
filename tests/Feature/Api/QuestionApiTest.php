@@ -8,14 +8,14 @@ use App\Models\Question;
 use App\Services\Answering\Answer;
 use App\Services\Answering\AnswerGenerator;
 use App\Services\Answering\AnswerUnavailable;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Collection;
 use PHPUnit\Framework\Attributes\Test;
+use Tests\Concerns\CommitsForFullTextSearch;
 use Tests\TestCase;
 
 class QuestionApiTest extends TestCase
 {
-    use RefreshDatabase;
+    use CommitsForFullTextSearch;
 
     protected function setUp(): void
     {
