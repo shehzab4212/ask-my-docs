@@ -126,6 +126,6 @@ The Claude integration is tested against the real Anthropic PHP SDK with a mocke
 
 ## About
 
-Built by [Shehzab Ahmed](https://www.linkedin.com/in/shehzab-ahmed), Lead Software Engineer working with PHP, Laravel, Vue.js and AWS. I used AI-assisted development (Claude Code) while building it, and reviewed and tested all of the code.
+Built by [Shehzab Ahmed](https://www.linkedin.com/in/shehzab-ahmed), Lead Software Engineer working with PHP, Laravel, Vue.js and AWS. Built with AI-assisted development (Claude Code).
 
 MIT licensed.
